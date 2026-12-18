@@ -1,0 +1,28 @@
+{
+  // --- Claude Code like in Cursor: chat in the right sidebar, edits go straight to files ---
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.initialPermissionMode": "acceptEdits",
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+
+  // --- Clean UI: only what analytics needs ---
+  "chat.disableAIFeatures": true,
+  "workbench.activityBar.location": "top",
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.layoutControl.enabled": false,
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "editor.codeLens": true,
+
+  // --- Notebooks ---
+  "notebook.lineNumbers": "on",
+  "notebook.output.scrolling": true,
+  "jupyter.askForKernelRestart": false,
+
+  // --- Hide service files ---
+  "files.exclude": {
+    "**/.claude/inline-diff": true,
+    "**/__pycache__": true,
+    "**/.ipynb_checkpoints": true
+  }
+}

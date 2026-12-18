@@ -1,0 +1,10 @@
+src/**
+test/**
+profile/**
+.github/**
+tsconfig.json
+node_modules/@types/**
+node_modules/typescript/**
+node_modules/@vscode/**
+**/__pycache__/**
+CONTRIBUTING.md

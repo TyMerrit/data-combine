@@ -1,0 +1,382 @@
+{
+  "name": "data-combine",
+  "displayName": "Data Combine",
+  "description": "Analytics workbench for VS Code where Claude Code works on your live data: Cursor-style inline diffs, kernel and Snowflake tools over MCP, stale cells, A/B tests, reports, Streamlit.",
+  "version": "0.5.0",
+  "publisher": "gleb-poleshchuk",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TyMerrit/data-combine"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeInlineDiff.installHooks",
+        "title": "Data Combine: Install hooks in this workspace"
+      },
+      {
+        "command": "claudeInlineDiff.menu",
+        "title": "Data Combine: Show pending changes"
+      },
+      {
+        "command": "claudeInlineDiff.acceptAll",
+        "title": "Data Combine: Accept all changes"
+      },
+      {
+        "command": "claudeInlineDiff.rejectAll",
+        "title": "Data Combine: Reject all changes"
+      },
+      {
+        "command": "claudeInlineDiff.acceptFile",
+        "title": "Data Combine: Accept changes in this file"
+      },
+      {
+        "command": "claudeInlineDiff.rejectFile",
+        "title": "Data Combine: Reject changes in this file"
+      },
+      {
+        "command": "claudeInlineDiff.acceptHunkAtCursor",
+        "title": "Data Combine: Accept change at cursor"
+      },
+      {
+        "command": "claudeInlineDiff.rejectHunkAtCursor",
+        "title": "Data Combine: Reject change at cursor"
+      },
+      {
+        "command": "claudeInlineDiff.nextHunk",
+        "title": "Data Combine: Go to next change"
+      },
+      {
+        "command": "dataCombine.menu",
+        "title": "Data Combine: Menu"
+      },
+      {
+        "command": "dataCombine.sendData",
+        "title": "Data Combine: Send kernel dataframes to Claude",
+        "icon": "$(database)"
+      },
+      {
+        "command": "dataCombine.sendCellOutput",
+        "title": "Data Combine: Send cell output to Claude",
+        "icon": "$(output)"
+      },
+      {
+        "command": "dataCombine.abPanel",
+        "title": "Data Combine: A/B test panel",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "dataCombine.compareOutput",
+        "title": "Data Combine: Compare cell output with previous run",
+        "icon": "$(compare-changes)"
+      },
+      {
+        "command": "dataCombine.checkpoint",
+        "title": "Data Combine: Checkpoint notebook now",
+        "icon": "$(save)"
+      },
+      {
+        "command": "dataCombine.restore",
+        "title": "Data Combine: Restore notebook from checkpoint",
+        "icon": "$(history)"
+      },
+      {
+        "command": "dataCombine.installPackages",
+        "title": "Data Combine: Install packages into the kernel"
+      },
+      {
+        "command": "dataCombine.insertSetupCell",
+        "title": "Data Combine: Insert setup cell"
+      },
+      {
+        "command": "dataCombine.runStale",
+        "title": "Data Combine: Re-run stale cells",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "dataCombine.sf.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dataCombine.sf.runSql",
+        "title": "Data Combine: Run SQL on Snowflake",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dataCombine.sf.history",
+        "title": "Data Combine: SQL history",
+        "icon": "$(history)"
+      },
+      {
+        "command": "dataCombine.sf.preview",
+        "title": "Preview into DataFrame",
+        "icon": "$(table)"
+      },
+      {
+        "command": "dataCombine.sf.copyName",
+        "title": "Copy full name"
+      },
+      {
+        "command": "dataCombine.sf.insertSelect",
+        "title": "Insert SELECT into editor"
+      },
+      {
+        "command": "dataCombine.sf.sendSchema",
+        "title": "Send schema to Claude",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "dataCombine.exportReport",
+        "title": "Data Combine: Export notebook as HTML report",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "dataCombine.askSummary",
+        "title": "Data Combine: Copy prompt for executive summary"
+      },
+      {
+        "command": "dataCombine.notebookToStreamlit",
+        "title": "Data Combine: Notebook → Streamlit app",
+        "icon": "$(browser)"
+      },
+      {
+        "command": "dataCombine.streamlitRun",
+        "title": "Data Combine: Run as Streamlit app",
+        "icon": "$(play-circle)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "claudeInlineDiff.acceptHunkAtCursor",
+        "key": "alt+y",
+        "when": "editorTextFocus && claudeInlineDiff.fileHasChanges"
+      },
+      {
+        "command": "claudeInlineDiff.rejectHunkAtCursor",
+        "key": "alt+n",
+        "when": "editorTextFocus && claudeInlineDiff.fileHasChanges"
+      },
+      {
+        "command": "claudeInlineDiff.nextHunk",
+        "key": "alt+j",
+        "when": "editorTextFocus && claudeInlineDiff.fileHasChanges"
+      },
+      {
+        "command": "claudeInlineDiff.acceptFile",
+        "key": "ctrl+alt+y",
+        "mac": "cmd+alt+y",
+        "when": "editorTextFocus && claudeInlineDiff.fileHasChanges"
+      },
+      {
+        "command": "claudeInlineDiff.rejectFile",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus && claudeInlineDiff.fileHasChanges"
+      },
+      {
+        "command": "claude-vscode.sidebar.open",
+        "key": "ctrl+l",
+        "mac": "cmd+l"
+      },
+      {
+        "command": "dataCombine.sendData",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d"
+      },
+      {
+        "command": "dataCombine.sendCellOutput",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "notebookEditorFocused"
+      },
+      {
+        "command": "dataCombine.sf.runSql",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorTextFocus && editorLangId == sql"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Inline Diff",
+      "properties": {
+        "claudeInlineDiff.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python used to run the Claude Code hook. Empty = python3 (python on Windows)."
+        },
+        "claudeInlineDiff.revealEditedFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open files as Claude edits them, without stealing focus (like Cursor)."
+        },
+        "dataCombine.autoKernelSnapshot": {
+          "type": "boolean",
+          "default": true,
+          "description": "After cells run, write the kernel's dataframes (shapes, dtypes, first rows) to .claude/data-context so Claude Code can read them."
+        },
+        "dataCombine.snowflakeConnection": {
+          "type": "string",
+          "default": "",
+          "description": "Connection name from ~/.snowflake/connections.toml. Empty = default connection."
+        },
+        "dataCombine.sqlResultVariable": {
+          "type": "string",
+          "default": "sql_df",
+          "description": "Kernel variable that receives the result of Run SQL."
+        },
+        "dataCombine.appPython": {
+          "type": "string",
+          "default": "",
+          "description": "Python for Streamlit apps. Empty = the notebook kernel's interpreter."
+        }
+      }
+    },
+    "menus": {
+      "notebook/toolbar": [
+        {
+          "command": "dataCombine.sendData",
+          "group": "navigation@90"
+        },
+        {
+          "command": "dataCombine.abPanel",
+          "group": "navigation@91"
+        },
+        {
+          "command": "dataCombine.checkpoint",
+          "group": "navigation@92"
+        },
+        {
+          "command": "dataCombine.restore",
+          "group": "navigation@93"
+        },
+        {
+          "command": "dataCombine.runStale",
+          "group": "navigation@89"
+        },
+        {
+          "command": "dataCombine.exportReport",
+          "group": "navigation@94"
+        },
+        {
+          "command": "dataCombine.notebookToStreamlit",
+          "group": "navigation@95"
+        }
+      ],
+      "notebook/cell/title": [
+        {
+          "command": "dataCombine.sendCellOutput",
+          "group": "inline@90"
+        },
+        {
+          "command": "dataCombine.compareOutput",
+          "group": "inline@91"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "dataCombine.sf.refresh",
+          "when": "view == dataCombine.snowflake",
+          "group": "navigation"
+        },
+        {
+          "command": "dataCombine.sf.history",
+          "when": "view == dataCombine.snowflake",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "dataCombine.sf.preview",
+          "when": "view == dataCombine.snowflake && viewItem == sfObject",
+          "group": "inline"
+        },
+        {
+          "command": "dataCombine.sf.sendSchema",
+          "when": "view == dataCombine.snowflake && viewItem == sfObject",
+          "group": "inline"
+        },
+        {
+          "command": "dataCombine.sf.insertSelect",
+          "when": "view == dataCombine.snowflake && viewItem == sfObject",
+          "group": "1"
+        },
+        {
+          "command": "dataCombine.sf.copyName",
+          "when": "view == dataCombine.snowflake && viewItem == sfObject",
+          "group": "1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "dataCombine.sf.runSql",
+          "when": "editorLangId == sql",
+          "group": "navigation"
+        },
+        {
+          "command": "dataCombine.streamlitRun",
+          "when": "resourceExtname == .py",
+          "group": "navigation@99"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dataCombine",
+          "title": "Data Combine",
+          "icon": "media/combine.svg"
+        }
+      ]
+    },
+    "views": {
+      "dataCombine": [
+        {
+          "id": "dataCombine.snowflake",
+          "name": "Snowflake"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "npm run compile && node --test test/*.test.js",
+    "test:python": "python -m pytest -q test/python",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "diff": "^5.2.0",
+    "marked": "^14.1.4"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.1",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  },
+  "extensionDependencies": [],
+  "homepage": "https://github.com/TyMerrit/data-combine#readme",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "jupyter",
+    "notebook",
+    "snowflake",
+    "ab-testing",
+    "analytics",
+    "mcp",
+    "streamlit"
+  ]
+}
